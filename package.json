@@ -1,0 +1,23 @@
+{
+  "name": "service-usage-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack Service Usage Dashboard (React + Vite + Express + TypeScript)",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "npm install --no-audit --no-fund && concurrently -k -n api,web -c cyan,magenta \"npm run dev --workspace backend\" \"npm run dev --workspace frontend\"",
+    "install:all": "npm install",
+    "build": "npm run build --workspace backend && npm run build --workspace frontend",
+    "test": "npm run test --workspace backend",
+    "typecheck": "npm run typecheck --workspace backend && npm run typecheck --workspace frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}
